@@ -19,6 +19,23 @@ OpsMind AI is a full-stack incident operations dashboard built with React, Vite,
 - Database: MongoDB with Mongoose
 - AI: OpenRouter `openrouter/free`
 
+## Project Structure
+
+```text
+OpsMind-AI/
+├── client/                 # React and Vite dashboard
+│   ├── public/             # Static public assets
+│   └── src/                # Frontend components and styles
+├── server/                 # Express API
+│   ├── config/             # Database configuration
+│   ├── controllers/        # Request handlers
+│   ├── middleware/         # Shared middleware
+│   ├── models/             # Mongoose models
+│   └── routes/             # API routes
+├── package.json            # Root development scripts
+└── README.md
+```
+
 ## Prerequisites
 
 - Node.js 18 or newer
@@ -37,11 +54,20 @@ OpsMind AI is a full-stack incident operations dashboard built with React, Vite,
 
 2. Configure the server environment:
 
-   ```text
-   server/.env
+   Copy [server/.env.example](server/.env.example) to `server/.env`.
+   On macOS or Linux:
+
+   ```bash
+   cp server/.env.example server/.env
    ```
 
-   Add:
+   On Windows PowerShell:
+
+   ```powershell
+   Copy-Item server/.env.example server/.env
+   ```
+
+   Replace the example values in `server/.env`:
 
    ```text
    MONGO_URI=your_mongodb_connection_string
@@ -75,10 +101,9 @@ Open **AI Assistant** in the dashboard and send a message. Testing uses OpenRout
 
 You can also call the backend directly:
 
-```bash
-curl -X POST http://localhost:5000/api/chat ^
-  -H "Content-Type: application/json" ^
-  -d "{\"message\":\"Summarize the current incident status.\"}"
+```powershell
+$body = @{ message = "Summarize the current incident status." } | ConvertTo-Json
+Invoke-RestMethod -Uri http://localhost:5000/api/chat -Method Post -ContentType "application/json" -Body $body
 ```
 
 ## API Overview
