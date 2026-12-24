@@ -95,6 +95,25 @@ OpsMind-AI/
 - Frontend lint: `npm --prefix client run lint`
 - Backend start: `npm start`
 
+## Render Deployment
+
+For a backend Web Service using the repository root:
+
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Health Check Path: `/api/health`
+
+The root `postinstall` script installs the dependencies declared in `server/package.json`.
+
+Alternatively, set the service Root Directory to `server` and use:
+
+- Build Command: `npm ci`
+- Start Command: `npm start`
+
+Configure `MONGO_URI`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, and `CLIENT_URL` in the Render environment. Do not upload `server/.env`.
+
+In MongoDB Atlas, allow network access from Render. The simplest setup is to add `0.0.0.0/0` to Atlas Network Access, or configure Atlas to use Render's outbound IP range if available for your plan. Ensure the Atlas database user in `MONGO_URI` has read/write access.
+
 ## AI Testing
 
 Open **AI Assistant** in the dashboard and send a message. Testing uses OpenRouter's `openrouter/free` route only, and the server may select any available free model through that route.
@@ -123,3 +142,17 @@ Invoke-RestMethod -Uri http://localhost:5000/api/chat -Method Post -ContentType 
 - Store secrets in `server/.env`.
 - Do not commit API keys or database credentials.
 - Restrict CORS with `CLIENT_URL` in deployed environments.
+
+## Live Demo
+
+[Launch OpsMind AI](https://ops-mind-m90lqcv6p-ipsii.vercel.app/)
+
+## Deployment
+
+- Frontend — Vercel
+- Backend — Render
+- Database — MongoDB Atlas
+
+## Backend Health
+
+[Check Backend Status](https://opsmind-ai-5rbd.onrender.com/api/health)
