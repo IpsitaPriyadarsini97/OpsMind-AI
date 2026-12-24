@@ -1,3 +1,14 @@
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+)
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
+
+export function apiUrl(path) {
+  return `${API_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export async function parseJsonResponse(response) {
   const text = await response.text();
 

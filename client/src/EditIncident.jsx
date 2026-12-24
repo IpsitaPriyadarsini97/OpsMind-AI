@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiUrl } from "./api.js";
 import { parseJsonResponse } from "./api.js";
 
 function EditIncident({ incident, onUpdated, onCancel }) {
@@ -28,7 +29,7 @@ function EditIncident({ incident, onUpdated, onCancel }) {
     setError("");
 
     try {
-      const response = await fetch(`/api/incidents/${incident._id}`, {
+      const response = await fetch(apiUrl(`/api/incidents/${incident._id}`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",

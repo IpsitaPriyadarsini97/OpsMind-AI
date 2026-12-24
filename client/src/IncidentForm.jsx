@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiUrl } from "./api.js";
 import { parseJsonResponse } from "./api.js";
 
 const initialForm = {
@@ -25,7 +26,7 @@ function IncidentForm({ onCreated }) {
     setMessage("");
 
     try {
-      const response = await fetch("/api/incidents", {
+      const response = await fetch(apiUrl("/api/incidents"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

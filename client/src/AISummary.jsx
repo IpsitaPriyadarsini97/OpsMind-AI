@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { apiUrl } from "./api.js";
 import { parseJsonResponse } from "./api.js";
 
 function AISummary({ incidentId }) {
@@ -11,7 +12,7 @@ function AISummary({ incidentId }) {
     setError("");
 
     try {
-      const response = await fetch(`/api/incidents/${incidentId}/summary`, {
+      const response = await fetch(apiUrl(`/api/incidents/${incidentId}/summary`), {
         method: "POST",
       });
 

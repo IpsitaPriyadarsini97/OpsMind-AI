@@ -2,7 +2,7 @@ import AISummary from "./AISummary";
 import { useEffect, useState } from "react";
 import IncidentForm from "./IncidentForm";
 import EditIncident from "./EditIncident";
-import { parseJsonResponse } from "./api.js";
+import { apiUrl, parseJsonResponse } from "./api.js";
 import "./App.css";
 
 function App() {
@@ -26,7 +26,7 @@ function App() {
 
     async function fetchIncidents() {
       try {
-        const response = await fetch("/api/incidents", {
+        const response = await fetch(apiUrl("/api/incidents"), {
           signal: controller.signal,
         });
 
@@ -81,7 +81,7 @@ function App() {
     setUpdateMessage("");
 
     try {
-      const response = await fetch(`/api/incidents/${id}`, {
+      const response = await fetch(apiUrl(`/api/incidents/${id}`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -118,7 +118,7 @@ function App() {
     setUpdateMessage("");
 
     try {
-      const response = await fetch(`/api/incidents/${id}`, {
+      const response = await fetch(apiUrl(`/api/incidents/${id}`), {
         method: "DELETE",
       });
 
@@ -158,7 +158,7 @@ function App() {
     setChatInput("");
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(apiUrl("/api/chat"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
