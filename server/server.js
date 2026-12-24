@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import connectDB from "./config/db.js";
+import connectDB, { getSafeMongoConnectionError } from "./config/db.js";
 import incidentRoutes from "./routes/incidentRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
@@ -12,13 +12,35 @@ import { errorHandler } from "./middleware/errorMiddleware.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, ".env") });
 
+console.log(
+  `Environment check: MONGO_URI=${process.env.MONGO_URI?.trim() ? "configured" : "missing"}, PORT=${process.env.PORT || "default 5000"}`,
+);
+
 const app = express();
 
-const allowedOrigins = process.env.CLIENT_URL
-  ? process.env.CLIENT_URL.split(",").map((origin) => origin.trim())
-  : null;
+const configuredOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL
+      .split(",")
+      .map((origin) => origin.trim().replace(/\/+$/, ""))
+      .filter(Boolean)
+  : [];
 
-app.use(cors({ origin: allowedOrigins || true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (
+        !origin ||
+        configuredOrigins.includes(origin) ||
+        /^https:\/\/([a-z0-9-]+\.)*vercel\.app$/i.test(origin)
+      ) {
+        callback(null, true);
+        return;
+      }
+
+      callback(null, false);
+    },
+  }),
+);
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req, res) => {
@@ -63,7 +85,8 @@ const isMainModule =
 
 if (isMainModule) {
   startServer().catch((error) => {
-    console.error("Server startup failed:", error.message);
+    console.error("Server startup failed:");
+    console.error(getSafeMongoConnectionError(error));
     process.exit(1);
   });
 }

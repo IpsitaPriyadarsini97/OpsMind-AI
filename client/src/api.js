@@ -1,5 +1,9 @@
+const DEVELOPMENT_API_URL = "http://localhost:5000";
+const PRODUCTION_API_URL = "https://opsmind-ai-5rbd.onrender.com";
+
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? DEVELOPMENT_API_URL : PRODUCTION_API_URL)
 )
   .trim()
   .replace(/\/+$/, "")
